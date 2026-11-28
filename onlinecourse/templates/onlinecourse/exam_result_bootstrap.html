@@ -45,13 +45,13 @@
     {% for result in question_results %}
         <div class="card mb-3">
             <div class="card-header">
-                {{ result.question.content }}
+                {{ result.question.question_text }}
             </div>
             <div class="card-body">
                 <p>
                     <strong>Your answer:</strong>
                     {% if result.selected_choice %}
-                        {{ result.selected_choice.content }}
+                        {{ result.selected_choice.choice_text }}
                     {% else %}
                         No answer selected
                     {% endif %}
@@ -65,7 +65,7 @@
                         <strong>Correct answer:</strong>
                         {% for choice in result.choices %}
                             {% if choice.is_correct %}
-                                {{ choice.content }}
+                                {{ choice.choice_text }}
                             {% endif %}
                         {% endfor %}
                     </p>

@@ -27,22 +27,22 @@
     </nav>
 
     <div class="container mt-4">
-        <h2>{{ course.name }}</h2>
-        <p>{{ course.description }}</p>
+        <h2 class="display-4">{{ course.name }}</h2>
+        <p class="lead">{{ course.description }}</p>
 
-        <h4>Lessons</h4>
+        <h4 class="mb-3">Lessons</h4>
 
         {% for lesson in course.lesson_set.all|dictsort:"order" %}
-            <div class="card mb-3">
-                <div class="card-header">
-                    <h5>Lesson {{ lesson.order|add:1 }}: {{ lesson.title }}</h5>
+            <div class="card mb-3 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Lesson {{ lesson.order|add:1 }}: {{ lesson.title }}</h5>
                 </div>
                 <div class="card-body">
-                    {{ lesson.content }}
+                    <p class="card-text">{{ lesson.content }}</p>
                 </div>
             </div>
         {% empty %}
-            <p>No lessons available.</p>
+            <div class="alert alert-info">No lessons available.</div>
         {% endfor %}
     </div>
 </body>
