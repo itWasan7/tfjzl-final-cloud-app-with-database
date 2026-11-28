@@ -165,16 +165,15 @@ def show_exam_result(request, course_id, submission_id):
     total_score = 0
     question_results = []
 
+    selected_ids = [choice.id for choice in selected_choices]
+
     for question in questions:
         choices = question.choice_set.all()
         selected_choice = selected_choices.filter(
             question=question
         ).first()
 
-        is_correct = (
-            selected_choice is not None
-            and selected_choice.is_correct
-        )
+        is_correct = question.is_get_score(selected_ids)
 
         if is_correct:
             total_score += question.grade
